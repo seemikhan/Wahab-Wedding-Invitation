@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikkah Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  font-family: 'Playfair Display', serif;
+  overflow:hidden;
+  background: radial-gradient(circle at 20% 30%, rgba(255,215,0,0.08), transparent 40%),
+              radial-gradient(circle at 80% 70%, rgba(255,215,0,0.06), transparent 40%),
+              linear-gradient(135deg,#0a0a0a,#000,#111);
+  color:#fff;
+}
+
+/* Overlay */
+.bg-overlay{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:url('texture.png');
+  background-size:cover;
+  opacity:0.06;
+  z-index:-3;
+}
+
+/* Glow */
+body::after{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle,rgba(255,215,0,0.15),transparent 60%);
+  animation:glow 6s infinite ease-in-out;
+  z-index:-2;
+}
+
+@keyframes glow{
+  0%,100%{opacity:0.4;}
+  50%{opacity:0.8;}
+}
+
+/* Slides */
+.slide{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  opacity:0;
+  transform:scale(1.05);
+  transition:all 1.5s ease;
+  background-size:cover;
+  background-position:center;
+}
+
+.slide.active{
+  opacity:1;
+  transform:scale(1);
+  z-index:2;
+}
+
+/* Floating motion */
+.slide.active{
+  animation: float 7.5s ease-in-out;
+}
+
+@keyframes float{
+  0%{transform:scale(1.05) translateY(0);}
+  50%{transform:scale(1.08) translateY(-10px);}
+  100%{transform:scale(1.05) translateY(0);}
+}
+
+/* Text */
+h1{
+  font-size:3rem;
+  color:#fff;
+  text-shadow:0 2px 20px rgba(0,0,0,0.8);
+}
+
+p{
+  font-size:1.4rem;
+  color:#f5d28c;
+  text-shadow:0 2px 10px rgba(0,0,0,0.7);
+}
+
+.names{
+  font-size:2rem;
+  color:gold;
+  margin-top:10px;
+  text-shadow:0 2px 15px rgba(0,0,0,0.8);
+}
+
+/* Image */
+img{
+  width:150px;
+  border-radius:50%;
+  border:2px solid gold;
+  margin-bottom:15px;
+}
+
+/* Calendar */
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:6px;
+  max-width:300px;
+  background:rgba(255,255,255,0.05);
+  padding:15px;
+  border-radius:15px;
+  backdrop-filter:blur(10px);
+}
+
+.day{
+  padding:10px;
+  background:rgba(255,255,255,0.08);
+  border-radius:8px;
+  font-weight:bold;
+  color:white;
+}
+
+.day:hover{
+  transform:scale(1.1);
+  background:rgba(255,215,0,0.3);
+}
+
+.highlight{
+  background:linear-gradient(45deg,gold,orange);
+  color:black;
+  border-radius:50%;
+  box-shadow:0 0 15px gold;
+}
+
+/* Countdown */
+#countdown{
+  margin-top:20px;
+  font-size:2rem;
+  padding:15px 25px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,215,0,0.3);
+  color:gold;
+  backdrop-filter:blur(10px);
+}
+
+/* Start */
+#start{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#000;
+  z-index:10;
+}
+
+#start button{
+  padding:12px 25px;
+  background:gold;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+/* Canvas */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* Mobile */
+@media(max-width:600px){
+  h1{font-size:1.8rem;}
+  .names{font-size:1.3rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-overlay"></div>
+
+<div id="start">
+  <button onclick="start()">Enter Invitation</button>
+</div>
+
+<canvas id="particles"></canvas>
+
+<audio id="music" loop>
+  <source src="audio.mp3">
+</audio>
+
+<!-- SLIDES -->
+
+<div class="slide active" style="background-image:url('bg1.png')">
+  <h1>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</h1>
+</div>
+
+<div class="slide" style="background-image:url('bg2.png')">
+  <div>
+    <h1 style="color:#ffffff;">Alhamdulillah</h1>
+    <p style="color:#E02C0D;">Nikkah Date Fixed</p>
+    <div class="names" style="color:#FFF066;"> Sheikh Wahab Wedds Anila Aiman </div>
+  </div>
+</div>
+
+<div class="slide" style="background-image:url('bg3.png')">
+  <img src="couplepic.png">
+  <h1>Finally It's Happening</h1>
+</div>
+
+<div class="slide" style="background-image:url('bg4.png')">
+  <h1>This May</h1>
+  <div class="calendar" id="calendar"></div>
+</div>
+
+<div class="slide" style="background-image:url('bg5.png')">
+  <h1>Nikkah Countdown</h1>
+  <div id="countdown"></div>
+</div>
+
+<script>
+
+let slides=document.querySelectorAll(".slide");
+let i=0;
+let started=false;
+
+function showSlides(){
+  slides.forEach(s=>s.classList.remove("active"));
+  slides[i].classList.add("active");
+  i=(i+1)%slides.length;
+}
+
+function start(){
+  document.getElementById("start").style.display="none";
+  document.getElementById("music").play().catch(()=>{});
+
+  if(!started){
+    showSlides();
+    setInterval(showSlides,7500);
+    started=true;
+  }
+}
+
+/* Calendar */
+let cal=document.getElementById("calendar");
+for(let d=1; d<=31; d++){
+  let div=document.createElement("div");
+  div.className="day";
+  if(d==17) div.classList.add("highlight");
+  div.innerText=d;
+  cal.appendChild(div);
+}
+
+/* Countdown */
+let target=new Date("May 17, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+  let now=new Date().getTime();
+  let diff=target-now;
+
+  let d=Math.floor(diff/(1000*60*60*24));
+  let h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  let m=Math.floor((diff%(1000*60*60))/(1000*60));
+  let s=Math.floor((diff%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML=
+  `${d}d ${h}h ${m}m ${s}s`;
+},1000);
+
+/* Particles */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+let particles=[];
+for(let i=0;i<70;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2.5,
+    d:Math.random()*0.7
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="rgba(255,223,150,0.8)";
+
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+
+    p.y+=p.d;
+    if(p.y>canvas.height)p.y=0;
+  });
+}
+setInterval(draw,30);
+
+</script>
+
+</body>
+</html>
